@@ -1068,7 +1068,43 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 @media (max-width:760px){.connection-button{min-height:44px}}
 @media (max-width:380px){.brand-name{font-size:18px}.connection-button{width:44px;min-width:44px;padding:0;justify-content:center}.connection-button #connection-label{display:none}}
 
-</style>
+
+/* Field workflow refinement — v21 */
+.page-heading-side{display:flex;align-items:flex-start;gap:18px;padding-top:2px}
+.heading-progress{display:grid;grid-template-columns:1fr auto;align-items:end;gap:5px 12px;width:126px;min-height:44px;color:var(--t-faint);font-family:var(--font-mono);font-size:12px;line-height:1.2;text-transform:uppercase;letter-spacing:.06em}
+.heading-progress strong{color:var(--t-accent-ink);font-size:19px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.heading-progress-track{grid-column:1/-1;height:2px;overflow:hidden;background:var(--t-border)}
+.heading-progress-track>span{display:block;width:0;height:100%;background:var(--t-accent);transition:width .22s ease}
+.measure-nav{--nav-count:4;position:sticky;z-index:18;top:66px;display:grid;grid-template-columns:repeat(var(--nav-count),minmax(0,1fr));gap:1px;margin:0 0 14px;padding:1px;border:1px solid var(--t-border-subtle);border-radius:4px;background:var(--t-border-subtle);box-shadow:0 8px 24px rgb(0 0 0 / .12)}
+.measure-nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:46px;padding:7px 10px;border:0;border-radius:2px;background:var(--t-bg);color:var(--t-faint);font-size:12px;font-weight:550;line-height:1.25;transition:background .14s,color .14s,box-shadow .14s}
+.measure-nav button svg{width:16px;height:16px}
+.measure-nav button:hover{background:var(--t-hover);color:var(--t-text)}
+.measure-nav button.active{background:var(--t-accent-softer);color:var(--t-accent-ink);box-shadow:inset 0 -2px var(--t-accent)}
+.measure-form>.form-section,#type-fields>.form-section{scroll-margin-top:128px}
+.form-section{transition:border-color .16s,background-color .16s}
+.form-section:focus-within{border-color:var(--t-border-strong)}
+.template-save-button{margin-bottom:4px}
+.template-empty-hint{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--t-border-subtle);color:var(--t-faint);font-size:12px;line-height:1.55}
+.custom-template-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;min-width:0}
+.custom-template-row .option-card{width:100%;min-width:0}
+.template-delete{width:44px;height:44px;color:var(--t-danger)}
+#template-name{height:50px;font-size:16px}
+@media (max-width:760px){
+  .page-heading-side{flex-direction:column;align-items:flex-end;gap:9px;padding-top:0}
+  .page-heading-side .reset-button{width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;justify-content:center}
+  .page-heading-side .reset-button span{display:none}
+  .heading-progress{width:104px;gap:4px 8px}
+  .heading-progress strong{font-size:17px}
+  .measure-nav{top:62px;margin-bottom:10px;box-shadow:0 8px 20px rgb(0 0 0 / .18)}
+  .measure-nav button{flex-direction:column;gap:4px;min-height:58px;padding:6px 3px;font-size:12px}
+  .measure-nav button svg{width:15px;height:15px}
+  .measure-form>.form-section,#type-fields>.form-section{scroll-margin-top:132px}
+}
+@media (max-width:380px){.heading-progress{width:104px}.measure-nav button{font-size:12px;letter-spacing:-.02em}}
+@media print{.measure-nav,.page-heading-side{display:none!important}}
+@media (prefers-reduced-motion:reduce){.heading-progress-track>span{transition:none}}
+
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#measure-form">К параметрам замера</a>
@@ -1087,12 +1123,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
           <span id="connection-label">Онлайн</span>
         </button>
         <button class="requests-shortcut" type="button" data-action="requests" aria-label="Открыть заявки">
-          <i data-lucide="clipboard-list"></i><span class="shortcut-count">3</span>
-        </button>
-        <button class="profile-button" id="profile-button" type="button" aria-label="Сменить роль пользователя">
-          <span class="avatar" id="avatar">АП</span>
-          <span class="profile-copy"><strong id="profile-name">Алексей Петров</strong><small id="profile-role">Замерщик</small></span>
-          <i data-lucide="chevron-down" class="profile-chevron"></i>
+          <i data-lucide="clipboard-list"></i><span class="shortcut-count" hidden>0</span>
         </button>
       </div>
     </div>
@@ -1101,7 +1132,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
   <div class="offline-banner" id="offline-banner" hidden>
     <div class="offline-inner">
       <i data-lucide="cloud-off"></i>
-      <p><strong>Нет связи — работа продолжается.</strong><span> Данные сохраняются на устройстве и отправятся после подключения.</span></p>
+      <p><strong>Нет связи — работа продолжается.</strong><span> Данные сохраняются на устройстве. PDF можно сформировать и отправить вручную.</span></p>
       <span class="queue-label" id="queue-label" hidden></span>
     </div>
   </div>
@@ -1110,16 +1141,10 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     <aside class="sidebar" aria-label="Основная навигация">
       <nav class="main-nav">
         <button class="nav-item active" type="button" data-action="new"><i data-lucide="file-plus-2"></i><span>Новый замер</span></button>
-        <button class="nav-item" type="button" data-action="requests"><i data-lucide="clipboard-list"></i><span id="requests-nav-label">Мои заявки</span><span class="nav-count" id="requests-count">3</span></button>
+        <button class="nav-item" type="button" data-action="requests"><i data-lucide="clipboard-list"></i><span id="requests-nav-label">Заявки</span><span class="nav-count" id="requests-count" hidden>0</span></button>
         <button class="nav-item" type="button" data-action="templates"><i data-lucide="layout-template"></i><span>Шаблоны</span></button>
       </nav>
       <div class="sidebar-spacer"></div>
-      <section class="access-note" aria-labelledby="access-title">
-        <div class="access-icon"><i data-lucide="users"></i></div>
-        <h2 id="access-title">Общая база команды</h2>
-        <p id="access-description">Вы видите свои заявки. Руководителю доступны замеры всей команды.</p>
-        <button type="button" class="text-button" id="sidebar-role-button">Посмотреть другую роль <i data-lucide="arrow-right"></i></button>
-      </section>
       <p class="sidebar-footnote">Черновики на устройстве<br>PDF формируется офлайн</p>
     </aside>
 
@@ -1130,7 +1155,10 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
           <h1>Новый замер</h1>
           <p>Объект, размеры и комплектация — на одном экране.</p>
         </div>
-        <button class="icon-text-button reset-button" type="button" data-action="reset"><i data-lucide="rotate-ccw"></i><span>Очистить</span></button>
+        <div class="page-heading-side">
+          <div class="heading-progress" id="heading-progress" role="progressbar" aria-label="Готовность заявки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>Готово</span><strong id="heading-percent">0%</strong><div class="heading-progress-track" aria-hidden="true"><span id="heading-progress-value"></span></div></div>
+          <button class="icon-text-button reset-button" type="button" data-action="reset" aria-label="Очистить текущий замер"><i data-lucide="rotate-ccw"></i><span>Очистить</span></button>
+        </div>
       </div>
 
       <section class="quick-start" aria-labelledby="quick-title">
@@ -1143,6 +1171,8 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
           <button class="button button-quiet" type="button" data-action="copy"><i data-lucide="copy"></i>Скопировать заявку</button>
         </div>
       </section>
+
+      <nav class="measure-nav" id="measure-nav" aria-label="Быстрый переход по разделам"></nav>
 
       <div class="work-grid">
         <form id="measure-form" class="measure-form" novalidate>
@@ -1163,12 +1193,11 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
             <div class="fields-grid object-grid">
               <label class="field field-wide" for="address">
                 <span class="field-label">Адрес объекта <b aria-label="обязательное поле">*</b></span>
-                <span class="input-wrap input-with-icon"><i data-lucide="map-pin"></i><input id="address" name="address" type="text" autocomplete="street-address" list="address-list" placeholder="Город, улица, дом" required></span>
-                <datalist id="address-list"><option value="г. Казань, ул. Мира, 3"></option><option value="г. Казань, ул. Пушкина, 10"></option><option value="г. Набережные Челны, пр. Набережночелнинский, 24"></option></datalist>
+                <span class="input-wrap input-with-icon"><i data-lucide="map-pin"></i><input id="address" name="address" type="text" autocomplete="street-address" enterkeyhint="next" placeholder="Город, улица, дом" required></span>
               </label>
-              <label class="field contact-field" for="contact"><span class="field-label">Контактное лицо на объекте</span><span class="input-wrap input-with-icon"><i data-lucide="user-round"></i><input id="contact" name="contact" type="text" autocomplete="tel" placeholder="Иван, +7 900 123-45-67"></span></label>
-              <div class="field entrances-field"><span class="field-label">Количество подъездов</span><div class="stepper" data-stepper="entrances"><button type="button" data-step="-1" aria-label="Уменьшить количество подъездов"><i data-lucide="minus"></i></button><input id="entrances" name="entrances" inputmode="numeric" aria-label="Количество подъездов"><button type="button" data-step="1" aria-label="Увеличить количество подъездов"><i data-lucide="plus"></i></button></div></div>
-              <div class="field stops-field"><span class="field-label" id="stops-label">Этажей / остановок <b aria-label="обязательное поле">*</b></span><div class="stepper" data-stepper="stops"><button type="button" data-step="-1" aria-label="Уменьшить количество этажей"><i data-lucide="minus"></i></button><input id="stops" name="stops" inputmode="numeric" aria-label="Количество этажей или остановок"><button type="button" data-step="1" aria-label="Увеличить количество этажей"><i data-lucide="plus"></i></button></div></div>
+              <label class="field contact-field" for="contact"><span class="field-label">Контактное лицо на объекте</span><span class="input-wrap input-with-icon"><i data-lucide="user-round"></i><input id="contact" name="contact" type="text" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="Иван, +7 900 123-45-67"></span></label>
+              <div class="field entrances-field"><span class="field-label">Количество подъездов</span><div class="stepper" data-stepper="entrances"><button type="button" data-step="-1" aria-label="Уменьшить количество подъездов"><i data-lucide="minus"></i></button><input id="entrances" name="entrances" inputmode="numeric" enterkeyhint="next" aria-label="Количество подъездов"><button type="button" data-step="1" aria-label="Увеличить количество подъездов"><i data-lucide="plus"></i></button></div></div>
+              <div class="field stops-field"><span class="field-label" id="stops-label">Этажей / остановок <b aria-label="обязательное поле">*</b></span><div class="stepper" data-stepper="stops"><button type="button" data-step="-1" aria-label="Уменьшить количество этажей"><i data-lucide="minus"></i></button><input id="stops" name="stops" inputmode="numeric" enterkeyhint="next" aria-label="Количество этажей или остановок"><button type="button" data-step="1" aria-label="Увеличить количество этажей"><i data-lucide="plus"></i></button></div></div>
             </div>
           </section>
 
@@ -1176,16 +1205,16 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
           <section class="form-section" aria-labelledby="notes-title">
             <div class="section-heading"><div><span class="section-index">05</span><h2 id="notes-title">Комментарий</h2></div><span class="section-caption">Необязательно</span></div>
-            <label class="field" for="comment"><span class="sr-only">Комментарий к замеру</span><textarea id="comment" name="comment" rows="3" placeholder="Особенности объекта, что проверить при монтаже…"></textarea><span class="field-hint">Комментарий попадёт в общую заявку и PDF-бланк.</span></label>
+            <label class="field" for="comment"><span class="sr-only">Комментарий к замеру</span><textarea id="comment" name="comment" rows="3" enterkeyhint="done" placeholder="Особенности объекта, что проверить при монтаже…"></textarea><span class="field-hint">Комментарий попадёт в заявку и PDF-бланк.</span></label>
           </section>
         </form>
 
         <aside class="summary-column" aria-label="Сводка заявки">
           <section class="summary-card" id="summary-card"></section>
-          <div class="sync-note"><i data-lucide="shield-check"></i><p><strong>Данные не потеряются</strong><span>Черновик хранится на устройстве. После отправки появится в общей базе.</span></p></div>
+          <div class="sync-note"><i data-lucide="shield-check"></i><p><strong>Данные не потеряются</strong><span>Черновик и подготовленные заявки хранятся только на этом устройстве.</span></p></div>
         </aside>
       </div>
-      <p class="prototype-note">PDF формируется на устройстве и отправляется через мессенджер. Список заявок и роли работает локально; серверная база не подключена.</p>
+      <p class="prototype-note">PDF формируется на устройстве и отправляется через мессенджер. Черновики хранятся локально; серверная база не подключена.</p>
     </main>
   </div>
 
@@ -1218,7 +1247,7 @@ If you want to use all the icons you can import it like:
 lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`createIcons()` only works in a browser environment.");const p=document.querySelectorAll(`[${d}]`);if(Array.from(p).forEach(M=>E0(M,{nameAttr:d,icons:t,attrs:c})),d==="data-lucide"){const M=document.querySelectorAll("[icon-name]");M.length>0&&(console.warn("[Lucide] Some icons were found with the now deprecated icon-name attribute. These will still be replaced for backwards compatibility, but will no longer be supported in v1.0 and you should switch to data-lucide"),Array.from(M).forEach(v=>E0(v,{nameAttr:"icon-name",icons:t,attrs:c})))}};a.AArrowDown=x0,a.AArrowUp=W0,a.ALargeSmall=X0,a.Accessibility=N0,a.Activity=K0,a.ActivitySquare=L2,a.AirVent=J0,a.Airplay=Q0,a.AlarmCheck=o,a.AlarmClock=Y0,a.AlarmClockCheck=o,a.AlarmClockMinus=s,a.AlarmClockOff=j0,a.AlarmClockPlus=r,a.AlarmMinus=s,a.AlarmPlus=r,a.AlarmSmoke=_0,a.Album=aa,a.AlertCircle=G,a.AlertOctagon=t2,a.AlertTriangle=P0,a.AlignCenter=da,a.AlignCenterHorizontal=ha,a.AlignCenterVertical=ta,a.AlignEndHorizontal=ca,a.AlignEndVertical=Ma,a.AlignHorizontalDistributeCenter=pa,a.AlignHorizontalDistributeEnd=ea,a.AlignHorizontalDistributeStart=na,a.AlignHorizontalJustifyCenter=ia,a.AlignHorizontalJustifyEnd=la,a.AlignHorizontalJustifyStart=va,a.AlignHorizontalSpaceAround=oa,a.AlignHorizontalSpaceBetween=sa,a.AlignJustify=ra,a.AlignLeft=ga,a.AlignRight=ya,a.AlignStartHorizontal=$a,a.AlignStartVertical=ma,a.AlignVerticalDistributeCenter=Ca,a.AlignVerticalDistributeEnd=ua,a.AlignVerticalDistributeStart=Ha,a.AlignVerticalJustifyCenter=wa,a.AlignVerticalJustifyEnd=Va,a.AlignVerticalJustifyStart=Aa,a.AlignVerticalSpaceAround=Sa,a.AlignVerticalSpaceBetween=La,a.Ambulance=fa,a.Ampersand=Pa,a.Ampersands=ka,a.Amphora=Ba,a.Anchor=Fa,a.Angry=Da,a.Annoyed=Ra,a.Antenna=za,a.Anvil=qa,a.Aperture=Ta,a.AppWindow=ba,a.AppWindowMac=Za,a.Apple=Ua,a.Archive=Ia,a.ArchiveRestore=Oa,a.ArchiveX=Ga,a.AreaChart=P,a.Armchair=Ea,a.ArrowBigDown=Wa,a.ArrowBigDownDash=xa,a.ArrowBigLeft=Na,a.ArrowBigLeftDash=Xa,a.ArrowBigRight=Ja,a.ArrowBigRightDash=Ka,a.ArrowBigUp=ja,a.ArrowBigUpDash=Qa,a.ArrowDown=eh,a.ArrowDown01=Ya,a.ArrowDown10=_a,a.ArrowDownAZ=g,a.ArrowDownAz=g,a.ArrowDownCircle=I,a.ArrowDownFromLine=ah,a.ArrowDownLeft=hh,a.ArrowDownLeftFromCircle=x,a.ArrowDownLeftFromSquare=F2,a.ArrowDownLeftSquare=f2,a.ArrowDownNarrowWide=th,a.ArrowDownRight=dh,a.ArrowDownRightFromCircle=W,a.ArrowDownRightFromSquare=D2,a.ArrowDownRightSquare=P2,a.ArrowDownSquare=k2,a.ArrowDownToDot=ch,a.ArrowDownToLine=Mh,a.ArrowDownUp=ph,a.ArrowDownWideNarrow=y,a.ArrowDownZA=$,a.ArrowDownZa=$,a.ArrowLeft=vh,a.ArrowLeftCircle=E,a.ArrowLeftFromLine=nh,a.ArrowLeftRight=ih,a.ArrowLeftSquare=B2,a.ArrowLeftToLine=lh,a.ArrowRight=gh,a.ArrowRightCircle=K,a.ArrowRightFromLine=oh,a.ArrowRightLeft=sh,a.ArrowRightSquare=q2,a.ArrowRightToLine=rh,a.ArrowUp=Sh,a.ArrowUp01=yh,a.ArrowUp10=$h,a.ArrowUpAZ=m,a.ArrowUpAz=m,a.ArrowUpCircle=J,a.ArrowUpDown=mh,a.ArrowUpFromDot=Ch,a.ArrowUpFromLine=uh,a.ArrowUpLeft=Hh,a.ArrowUpLeftFromCircle=X,a.ArrowUpLeftFromSquare=R2,a.ArrowUpLeftSquare=T2,a.ArrowUpNarrowWide=C,a.ArrowUpRight=wh,a.ArrowUpRightFromCircle=N,a.ArrowUpRightFromSquare=z2,a.ArrowUpRightSquare=Z2,a.ArrowUpSquare=b2,a.ArrowUpToLine=Vh,a.ArrowUpWideNarrow=Ah,a.ArrowUpZA=u,a.ArrowUpZa=u,a.ArrowsUpFromLine=Lh,a.Asterisk=fh,a.AsteriskSquare=U2,a.AtSign=Ph,a.Atom=kh,a.AudioLines=Bh,a.AudioWaveform=Fh,a.Award=Dh,a.Axe=Rh,a.Axis3D=H,a.Axis3d=H,a.Baby=zh,a.Backpack=qh,a.Badge=jh,a.BadgeAlert=Th,a.BadgeCent=Zh,a.BadgeCheck=w,a.BadgeDollarSign=bh,a.BadgeEuro=Uh,a.BadgeHelp=Oh,a.BadgeIndianRupee=Gh,a.BadgeInfo=Ih,a.BadgeJapaneseYen=Eh,a.BadgeMinus=xh,a.BadgePercent=Wh,a.BadgePlus=Xh,a.BadgePoundSterling=Nh,a.BadgeRussianRuble=Kh,a.BadgeSwissFranc=Jh,a.BadgeX=Qh,a.BaggageClaim=Yh,a.Ban=_h,a.Banana=at,a.Bandage=ht,a.Banknote=tt,a.BarChart=T,a.BarChart2=Z,a.BarChart3=z,a.BarChart4=R,a.BarChartBig=D,a.BarChartHorizontal=B,a.BarChartHorizontalBig=k,a.Barcode=dt,a.Baseline=ct,a.Bath=Mt,a.Battery=vt,a.BatteryCharging=pt,a.BatteryFull=et,a.BatteryLow=nt,a.BatteryMedium=it,a.BatteryWarning=lt,a.Beaker=ot,a.Bean=rt,a.BeanOff=st,a.Bed=$t,a.BedDouble=gt,a.BedSingle=yt,a.Beef=mt,a.Beer=ut,a.BeerOff=Ct,a.Bell=ft,a.BellDot=Ht,a.BellElectric=wt,a.BellMinus=Vt,a.BellOff=At,a.BellPlus=St,a.BellRing=Lt,a.BetweenHorizonalEnd=V,a.BetweenHorizonalStart=A,a.BetweenHorizontalEnd=V,a.BetweenHorizontalStart=A,a.BetweenVerticalEnd=Pt,a.BetweenVerticalStart=kt,a.BicepsFlexed=Bt,a.Bike=Ft,a.Binary=Dt,a.Binoculars=Rt,a.Biohazard=zt,a.Bird=qt,a.Bitcoin=Tt,a.Blend=Zt,a.Blinds=bt,a.Blocks=Ut,a.Bluetooth=Et,a.BluetoothConnected=Ot,a.BluetoothOff=Gt,a.BluetoothSearching=It,a.Bold=xt,a.Bolt=Wt,a.Bomb=Xt,a.Bone=Nt,a.Book=y4,a.BookA=Kt,a.BookAudio=Jt,a.BookCheck=Qt,a.BookCopy=jt,a.BookDashed=S,a.BookDown=Yt,a.BookHeadphones=_t,a.BookHeart=a4,a.BookImage=h4,a.BookKey=t4,a.BookLock=d4,a.BookMarked=c4,a.BookMinus=M4,a.BookOpen=n4,a.BookOpenCheck=p4,a.BookOpenText=e4,a.BookPlus=i4,a.BookTemplate=S,a.BookText=l4,a.BookType=v4,a.BookUp=s4,a.BookUp2=o4,a.BookUser=r4,a.BookX=g4,a.Bookmark=H4,a.BookmarkCheck=$4,a.BookmarkMinus=m4,a.BookmarkPlus=C4,a.BookmarkX=u4,a.BoomBox=w4,a.Bot=S4,a.BotMessageSquare=V4,a.BotOff=A4,a.Box=L4,a.BoxSelect=Q2,a.Boxes=f4,a.Braces=L,a.Brackets=P4,a.Brain=F4,a.BrainCircuit=k4,a.BrainCog=B4,a.BrickWall=D4,a.Briefcase=T4,a.BriefcaseBusiness=R4,a.BriefcaseConveyorBelt=z4,a.BriefcaseMedical=q4,a.BringToFront=Z4,a.Brush=b4,a.Bug=G4,a.BugOff=U4,a.BugPlay=O4,a.Building=E4,a.Building2=I4,a.Bus=W4,a.BusFront=x4,a.Cable=N4,a.CableCar=X4,a.Cake=J4,a.CakeSlice=K4,a.Calculator=Q4,a.Calendar=$5,a.Calendar1=j4,a.CalendarArrowDown=Y4,a.CalendarArrowUp=_4,a.CalendarCheck=h5,a.CalendarCheck2=a5,a.CalendarClock=t5,a.CalendarCog=d5,a.CalendarDays=c5,a.CalendarFold=M5,a.CalendarHeart=p5,a.CalendarMinus=n5,a.CalendarMinus2=e5,a.CalendarOff=i5,a.CalendarPlus=v5,a.CalendarPlus2=l5,a.CalendarRange=o5,a.CalendarSearch=s5,a.CalendarSync=r5,a.CalendarX=y5,a.CalendarX2=g5,a.Camera=C5,a.CameraOff=m5,a.CandlestickChart=F,a.Candy=w5,a.CandyCane=u5,a.CandyOff=H5,a.Cannabis=V5,a.Captions=f,a.CaptionsOff=A5,a.Car=f5,a.CarFront=S5,a.CarTaxiFront=L5,a.Caravan=P5,a.Carrot=k5,a.CaseLower=B5,a.CaseSensitive=F5,a.CaseUpper=D5,a.CassetteTape=R5,a.Cast=z5,a.Castle=q5,a.Cat=T5,a.Cctv=Z5,a.ChartArea=P,a.ChartBar=B,a.ChartBarBig=k,a.ChartBarDecreasing=b5,a.ChartBarIncreasing=U5,a.ChartBarStacked=O5,a.ChartCandlestick=F,a.ChartColumn=z,a.ChartColumnBig=D,a.ChartColumnDecreasing=G5,a.ChartColumnIncreasing=R,a.ChartColumnStacked=I5,a.ChartGantt=E5,a.ChartLine=q,a.ChartNetwork=x5,a.ChartNoAxesColumn=Z,a.ChartNoAxesColumnDecreasing=W5,a.ChartNoAxesColumnIncreasing=T,a.ChartNoAxesCombined=X5,a.ChartNoAxesGantt=b,a.ChartPie=U,a.ChartScatter=O,a.ChartSpline=N5,a.Check=J5,a.CheckCheck=K5,a.CheckCircle=Q,a.CheckCircle2=j,a.CheckSquare=G2,a.CheckSquare2=I2,a.ChefHat=Q5,a.Cherry=j5,a.ChevronDown=Y5,a.ChevronDownCircle=Y,a.ChevronDownSquare=E2,a.ChevronFirst=_5,a.ChevronLast=ad,a.ChevronLeft=hd,a.ChevronLeftCircle=_,a.ChevronLeftSquare=x2,a.ChevronRight=td,a.ChevronRightCircle=a1,a.ChevronRightSquare=W2,a.ChevronUp=dd,a.ChevronUpCircle=h1,a.ChevronUpSquare=X2,a.ChevronsDown=Md,a.ChevronsDownUp=cd,a.ChevronsLeft=nd,a.ChevronsLeftRight=ed,a.ChevronsLeftRightEllipsis=pd,a.ChevronsRight=ld,a.ChevronsRightLeft=id,a.ChevronsUp=od,a.ChevronsUpDown=vd,a.Chrome=sd,a.Church=rd,a.Cigarette=yd,a.CigaretteOff=gd,a.Circle=fd,a.CircleAlert=G,a.CircleArrowDown=I,a.CircleArrowLeft=E,a.CircleArrowOutDownLeft=x,a.CircleArrowOutDownRight=W,a.CircleArrowOutUpLeft=X,a.CircleArrowOutUpRight=N,a.CircleArrowRight=K,a.CircleArrowUp=J,a.CircleCheck=j,a.CircleCheckBig=Q,a.CircleChevronDown=Y,a.CircleChevronLeft=_,a.CircleChevronRight=a1,a.CircleChevronUp=h1,a.CircleDashed=$d,a.CircleDivide=t1,a.CircleDollarSign=md,a.CircleDot=ud,a.CircleDotDashed=Cd,a.CircleEllipsis=Hd,a.CircleEqual=wd,a.CircleFadingArrowUp=Vd,a.CircleFadingPlus=Ad,a.CircleGauge=d1,a.CircleHelp=c1,a.CircleMinus=M1,a.CircleOff=Sd,a.CircleParking=e1,a.CircleParkingOff=p1,a.CirclePause=n1,a.CirclePercent=i1,a.CirclePlay=l1,a.CirclePlus=v1,a.CirclePower=o1,a.CircleSlash=Ld,a.CircleSlash2=s1,a.CircleSlashed=s1,a.CircleStop=r1,a.CircleUser=y1,a.CircleUserRound=g1,a.CircleX=$1,a.CircuitBoard=Pd,a.Citrus=kd,a.Clapperboard=Bd,a.Clipboard=Ud,a.ClipboardCheck=Fd,a.ClipboardCopy=Dd,a.ClipboardEdit=C1,a.ClipboardList=Rd,a.ClipboardMinus=zd,a.ClipboardPaste=qd,a.ClipboardPen=C1,a.ClipboardPenLine=m1,a.ClipboardPlus=Td,a.ClipboardSignature=m1,a.ClipboardType=Zd,a.ClipboardX=bd,a.Clock=h3,a.Clock1=Od,a.Clock10=Gd,a.Clock11=Id,a.Clock12=Ed,a.Clock2=xd,a.Clock3=Wd,a.Clock4=Xd,a.Clock5=Nd,a.Clock6=Kd,a.Clock7=Jd,a.Clock8=Qd,a.Clock9=jd,a.ClockAlert=Yd,a.ClockArrowDown=_d,a.ClockArrowUp=a3,a.Cloud=y3,a.CloudAlert=t3,a.CloudCog=d3,a.CloudDownload=u1,a.CloudDrizzle=c3,a.CloudFog=M3,a.CloudHail=p3,a.CloudLightning=e3,a.CloudMoon=i3,a.CloudMoonRain=n3,a.CloudOff=l3,a.CloudRain=o3,a.CloudRainWind=v3,a.CloudSnow=s3,a.CloudSun=g3,a.CloudSunRain=r3,a.CloudUpload=H1,a.Cloudy=$3,a.Clover=m3,a.Club=C3,a.Code=u3,a.Code2=w1,a.CodeSquare=N2,a.CodeXml=w1,a.Codepen=H3,a.Codesandbox=w3,a.Coffee=V3,a.Cog=A3,a.Coins=S3,a.Columns=V1,a.Columns2=V1,a.Columns3=A1,a.Columns4=L3,a.Combine=f3,a.Command=P3,a.Compass=k3,a.Component=B3,a.Computer=F3,a.ConciergeBell=D3,a.Cone=R3,a.Construction=z3,a.Contact=q3,a.Contact2=S1,a.ContactRound=S1,a.Container=T3,a.Contrast=Z3,a.Cookie=b3,a.CookingPot=U3,a.Copy=W3,a.CopyCheck=O3,a.CopyMinus=G3,a.CopyPlus=I3,a.CopySlash=E3,a.CopyX=x3,a.Copyleft=X3,a.Copyright=N3,a.CornerDownLeft=K3,a.CornerDownRight=J3,a.CornerLeftDown=Q3,a.CornerLeftUp=j3,a.CornerRightDown=Y3,a.CornerRightUp=_3,a.CornerUpLeft=a6,a.CornerUpRight=h6,a.Cpu=t6,a.CreativeCommons=d6,a.CreditCard=c6,a.Croissant=M6,a.Crop=p6,a.Cross=e6,a.Crosshair=n6,a.Crown=i6,a.Cuboid=l6,a.CupSoda=v6,a.CurlyBraces=L,a.Currency=o6,a.Cylinder=s6,a.Dam=r6,a.Database=$6,a.DatabaseBackup=g6,a.DatabaseZap=y6,a.Delete=m6,a.Dessert=C6,a.Diameter=u6,a.Diamond=V6,a.DiamondMinus=H6,a.DiamondPercent=L1,a.DiamondPlus=w6,a.Dice1=A6,a.Dice2=S6,a.Dice3=L6,a.Dice4=f6,a.Dice5=P6,a.Dice6=k6,a.Dices=B6,a.Diff=F6,a.Disc=q6,a.Disc2=D6,a.Disc3=R6,a.DiscAlbum=z6,a.Divide=T6,a.DivideCircle=t1,a.DivideSquare=j2,a.Dna=b6,a.DnaOff=Z6,a.Dock=U6,a.Dog=O6,a.DollarSign=G6,a.Donut=I6,a.DoorClosed=E6,a.DoorOpen=x6,a.Dot=W6,a.DotSquare=Y2,a.Download=X6,a.DownloadCloud=u1,a.DraftingCompass=N6,a.Drama=K6,a.Dribbble=J6,a.Drill=Q6,a.Droplet=Y6,a.DropletOff=j6,a.Droplets=_6,a.Drum=ac,a.Drumstick=hc,a.Dumbbell=tc,a.Ear=cc,a.EarOff=dc,a.Earth=f1,a.EarthLock=Mc,a.Eclipse=pc,a.Edit=e,a.Edit2=g2,a.Edit3=r2,a.Egg=ic,a.EggFried=ec,a.EggOff=nc,a.Ellipsis=k1,a.EllipsisVertical=P1,a.Equal=oc,a.EqualApproximately=lc,a.EqualNot=vc,a.EqualSquare=_2,a.Eraser=sc,a.EthernetPort=rc,a.Euro=gc,a.Expand=yc,a.ExternalLink=$c,a.Eye=uc,a.EyeClosed=mc,a.EyeOff=Cc,a.Facebook=Hc,a.Factory=wc,a.Fan=Vc,a.FastForward=Ac,a.Feather=Sc,a.Fence=Lc,a.FerrisWheel=fc,a.Figma=Pc,a.File=S8,a.FileArchive=kc,a.FileAudio=Fc,a.FileAudio2=Bc,a.FileAxis3D=B1,a.FileAxis3d=B1,a.FileBadge=Rc,a.FileBadge2=Dc,a.FileBarChart=F1,a.FileBarChart2=D1,a.FileBox=zc,a.FileChartColumn=D1,a.FileChartColumnIncreasing=F1,a.FileChartLine=R1,a.FileChartPie=z1,a.FileCheck=Tc,a.FileCheck2=qc,a.FileClock=Zc,a.FileCode=Uc,a.FileCode2=bc,a.FileCog=q1,a.FileCog2=q1,a.FileDiff=Oc,a.FileDigit=Gc,a.FileDown=Ic,a.FileEdit=Z1,a.FileHeart=Ec,a.FileImage=xc,a.FileInput=Wc,a.FileJson=Nc,a.FileJson2=Xc,a.FileKey=Jc,a.FileKey2=Kc,a.FileLineChart=R1,a.FileLock=jc,a.FileLock2=Qc,a.FileMinus=_c,a.FileMinus2=Yc,a.FileMusic=a8,a.FileOutput=h8,a.FilePen=Z1,a.FilePenLine=T1,a.FilePieChart=z1,a.FilePlus=d8,a.FilePlus2=t8,a.FileQuestion=c8,a.FileScan=M8,a.FileSearch=e8,a.FileSearch2=p8,a.FileSignature=T1,a.FileSliders=n8,a.FileSpreadsheet=i8,a.FileStack=l8,a.FileSymlink=v8,a.FileTerminal=o8,a.FileText=s8,a.FileType=g8,a.FileType2=r8,a.FileUp=y8,a.FileUser=$8,a.FileVideo=C8,a.FileVideo2=m8,a.FileVolume=H8,a.FileVolume2=u8,a.FileWarning=w8,a.FileX=A8,a.FileX2=V8,a.Files=L8,a.Film=f8,a.Filter=k8,a.FilterX=P8,a.Fingerprint=B8,a.FireExtinguisher=F8,a.Fish=z8,a.FishOff=D8,a.FishSymbol=R8,a.Flag=b8,a.FlagOff=q8,a.FlagTriangleLeft=T8,a.FlagTriangleRight=Z8,a.Flame=O8,a.FlameKindling=U8,a.Flashlight=I8,a.FlashlightOff=G8,a.FlaskConical=x8,a.FlaskConicalOff=E8,a.FlaskRound=W8,a.FlipHorizontal=N8,a.FlipHorizontal2=X8,a.FlipVertical=J8,a.FlipVertical2=K8,a.Flower=j8,a.Flower2=Q8,a.Focus=Y8,a.FoldHorizontal=_8,a.FoldVertical=a7,a.Folder=P7,a.FolderArchive=h7,a.FolderCheck=t7,a.FolderClock=d7,a.FolderClosed=c7,a.FolderCode=M7,a.FolderCog=b1,a.FolderCog2=b1,a.FolderDot=p7,a.FolderDown=e7,a.FolderEdit=U1,a.FolderGit=i7,a.FolderGit2=n7,a.FolderHeart=l7,a.FolderInput=v7,a.FolderKanban=o7,a.FolderKey=s7,a.FolderLock=r7,a.FolderMinus=g7,a.FolderOpen=$7,a.FolderOpenDot=y7,a.FolderOutput=m7,a.FolderPen=U1,a.FolderPlus=C7,a.FolderRoot=u7,a.FolderSearch=w7,a.FolderSearch2=H7,a.FolderSymlink=V7,a.FolderSync=A7,a.FolderTree=S7,a.FolderUp=L7,a.FolderX=f7,a.Folders=k7,a.Footprints=B7,a.ForkKnife=U0,a.ForkKnifeCrossed=b0,a.Forklift=F7,a.FormInput=$2,a.Forward=D7,a.Frame=R7,a.Framer=z7,a.Frown=q7,a.Fuel=T7,a.Fullscreen=Z7,a.FunctionSquare=a0,a.GalleryHorizontal=U7,a.GalleryHorizontalEnd=b7,a.GalleryThumbnails=O7,a.GalleryVertical=I7,a.GalleryVerticalEnd=G7,a.Gamepad=x7,a.Gamepad2=E7,a.GanttChart=b,a.GanttChartSquare=l,a.Gauge=W7,a.GaugeCircle=d1,a.Gavel=X7,a.Gem=N7,a.Ghost=K7,a.Gift=J7,a.GitBranch=j7,a.GitBranchPlus=Q7,a.GitCommit=O1,a.GitCommitHorizontal=O1,a.GitCommitVertical=Y7,a.GitCompare=aM,a.GitCompareArrows=_7,a.GitFork=hM,a.GitGraph=tM,a.GitMerge=dM,a.GitPullRequest=iM,a.GitPullRequestArrow=cM,a.GitPullRequestClosed=MM,a.GitPullRequestCreate=eM,a.GitPullRequestCreateArrow=pM,a.GitPullRequestDraft=nM,a.Github=lM,a.Gitlab=vM,a.GlassWater=oM,a.Glasses=sM,a.Globe=gM,a.Globe2=f1,a.GlobeLock=rM,a.Goal=yM,a.Grab=$M,a.GraduationCap=mM,a.Grape=CM,a.Grid=i,a.Grid2X2=I1,a.Grid2X2Plus=G1,a.Grid2x2=I1,a.Grid2x2Check=uM,a.Grid2x2Plus=G1,a.Grid2x2X=HM,a.Grid3X3=i,a.Grid3x3=i,a.Grip=AM,a.GripHorizontal=wM,a.GripVertical=VM,a.Group=SM,a.Guitar=LM,a.Ham=fM,a.Hammer=PM,a.Hand=RM,a.HandCoins=kM,a.HandHeart=BM,a.HandHelping=E1,a.HandMetal=FM,a.HandPlatter=DM,a.Handshake=zM,a.HardDrive=ZM,a.HardDriveDownload=qM,a.HardDriveUpload=TM,a.HardHat=bM,a.Hash=UM,a.Haze=OM,a.HdmiPort=GM,a.Heading=KM,a.Heading1=IM,a.Heading2=EM,a.Heading3=xM,a.Heading4=WM,a.Heading5=XM,a.Heading6=NM,a.HeadphoneOff=JM,a.Headphones=QM,a.Headset=jM,a.Heart=tp,a.HeartCrack=YM,a.HeartHandshake=_M,a.HeartOff=ap,a.HeartPulse=hp,a.Heater=dp,a.HelpCircle=c1,a.HelpingHand=E1,a.Hexagon=cp,a.Highlighter=Mp,a.History=pp,a.Home=x1,a.Hop=np,a.HopOff=ep,a.Hospital=ip,a.Hotel=lp,a.Hourglass=vp,a.House=x1,a.HousePlug=op,a.HousePlus=sp,a.IceCream=X1,a.IceCream2=W1,a.IceCreamBowl=W1,a.IceCreamCone=X1,a.IdCard=rp,a.Image=wp,a.ImageDown=gp,a.ImageMinus=yp,a.ImageOff=$p,a.ImagePlay=mp,a.ImagePlus=Cp,a.ImageUp=up,a.ImageUpscale=Hp,a.Images=Vp,a.Import=Ap,a.Inbox=Sp,a.Indent=K1,a.IndentDecrease=N1,a.IndentIncrease=K1,a.IndianRupee=Lp,a.Infinity=fp,a.Info=Pp,a.Inspect=p0,a.InspectionPanel=kp,a.Instagram=Bp,a.Italic=Fp,a.IterationCcw=Dp,a.IterationCw=Rp,a.JapaneseYen=zp,a.Joystick=qp,a.Kanban=Tp,a.KanbanSquare=h0,a.KanbanSquareDashed=K2,a.Key=Up,a.KeyRound=Zp,a.KeySquare=bp,a.Keyboard=Ip,a.KeyboardMusic=Op,a.KeyboardOff=Gp,a.Lamp=Kp,a.LampCeiling=Ep,a.LampDesk=xp,a.LampFloor=Wp,a.LampWallDown=Xp,a.LampWallUp=Np,a.LandPlot=Jp,a.Landmark=Qp,a.Languages=jp,a.Laptop=_p,a.Laptop2=J1,a.LaptopMinimal=J1,a.LaptopMinimalCheck=Yp,a.Lasso=he,a.LassoSelect=ae,a.Laugh=te,a.Layers=Q1,a.Layers2=de,a.Layers3=Q1,a.Layout=s2,a.LayoutDashboard=ce,a.LayoutGrid=Me,a.LayoutList=pe,a.LayoutPanelLeft=ee,a.LayoutPanelTop=ne,a.LayoutTemplate=ie,a.Leaf=le,a.LeafyGreen=ve,a.Lectern=oe,a.LetterText=se,a.Library=ge,a.LibraryBig=re,a.LibrarySquare=t0,a.LifeBuoy=ye,a.Ligature=$e,a.Lightbulb=Ce,a.LightbulbOff=me,a.LineChart=q,a.Link=we,a.Link2=He,a.Link2Off=ue,a.Linkedin=Ve,a.List=Oe,a.ListCheck=Ae,a.ListChecks=Se,a.ListCollapse=Le,a.ListEnd=fe,a.ListFilter=ke,a.ListFilterPlus=Pe,a.ListMinus=Be,a.ListMusic=Fe,a.ListOrdered=De,a.ListPlus=Re,a.ListRestart=ze,a.ListStart=qe,a.ListTodo=Te,a.ListTree=Ze,a.ListVideo=be,a.ListX=Ue,a.Loader=Ie,a.Loader2=j1,a.LoaderCircle=j1,a.LoaderPinwheel=Ge,a.Locate=We,a.LocateFixed=Ee,a.LocateOff=xe,a.Lock=Ne,a.LockKeyhole=Xe,a.LockKeyholeOpen=Y1,a.LockOpen=_1,a.LogIn=Ke,a.LogOut=Je,a.Logs=Qe,a.Lollipop=je,a.Luggage=Ye,a.MSquare=d0,a.Magnet=_e,a.Mail=nn,a.MailCheck=an,a.MailMinus=hn,a.MailOpen=tn,a.MailPlus=dn,a.MailQuestion=cn,a.MailSearch=Mn,a.MailWarning=pn,a.MailX=en,a.Mailbox=ln,a.Mails=vn,a.Map=An,a.MapPin=wn,a.MapPinCheck=sn,a.MapPinCheckInside=on,a.MapPinHouse=rn,a.MapPinMinus=yn,a.MapPinMinusInside=gn,a.MapPinOff=$n,a.MapPinPlus=Cn,a.MapPinPlusInside=mn,a.MapPinX=Hn,a.MapPinXInside=un,a.MapPinned=Vn,a.Martini=Sn,a.Maximize=fn,a.Maximize2=Ln,a.Medal=Pn,a.Megaphone=Bn,a.MegaphoneOff=kn,a.Meh=Fn,a.MemoryStick=Dn,a.Menu=Rn,a.MenuSquare=c0,a.Merge=zn,a.MessageCircle=Wn,a.MessageCircleCode=qn,a.MessageCircleDashed=Tn,a.MessageCircleHeart=Zn,a.MessageCircleMore=bn,a.MessageCircleOff=Un,a.MessageCirclePlus=On,a.MessageCircleQuestion=Gn,a.MessageCircleReply=In,a.MessageCircleWarning=En,a.MessageCircleX=xn,a.MessageSquare=e9,a.MessageSquareCode=Xn,a.MessageSquareDashed=Nn,a.MessageSquareDiff=Kn,a.MessageSquareDot=Jn,a.MessageSquareHeart=Qn,a.MessageSquareLock=jn,a.MessageSquareMore=Yn,a.MessageSquareOff=_n,a.MessageSquarePlus=a9,a.MessageSquareQuote=h9,a.MessageSquareReply=t9,a.MessageSquareShare=d9,a.MessageSquareText=c9,a.MessageSquareWarning=M9,a.MessageSquareX=p9,a.MessagesSquare=n9,a.Mic=l9,a.Mic2=a2,a.MicOff=i9,a.MicVocal=a2,a.Microchip=v9,a.Microscope=o9,a.Microwave=s9,a.Milestone=r9,a.Milk=y9,a.MilkOff=g9,a.Minimize=m9,a.Minimize2=$9,a.Minus=C9,a.MinusCircle=M1,a.MinusSquare=M0,a.Monitor=D9,a.MonitorCheck=u9,a.MonitorCog=H9,a.MonitorDot=w9,a.MonitorDown=V9,a.MonitorOff=A9,a.MonitorPause=S9,a.MonitorPlay=L9,a.MonitorSmartphone=f9,a.MonitorSpeaker=P9,a.MonitorStop=k9,a.MonitorUp=B9,a.MonitorX=F9,a.Moon=z9,a.MoonStar=R9,a.MoreHorizontal=k1,a.MoreVertical=P1,a.Mountain=T9,a.MountainSnow=q9,a.Mouse=I9,a.MouseOff=Z9,a.MousePointer=G9,a.MousePointer2=b9,a.MousePointerBan=U9,a.MousePointerClick=O9,a.MousePointerSquareDashed=J2,a.Move=hi,a.Move3D=h2,a.Move3d=h2,a.MoveDiagonal=x9,a.MoveDiagonal2=E9,a.MoveDown=N9,a.MoveDownLeft=W9,a.MoveDownRight=X9,a.MoveHorizontal=K9,a.MoveLeft=J9,a.MoveRight=Q9,a.MoveUp=_9,a.MoveUpLeft=j9,a.MoveUpRight=Y9,a.MoveVertical=ai,a.Music=Mi,a.Music2=ti,a.Music3=di,a.Music4=ci,a.Navigation=ii,a.Navigation2=ei,a.Navigation2Off=pi,a.NavigationOff=ni,a.Network=li,a.Newspaper=vi,a.Nfc=oi,a.Notebook=yi,a.NotebookPen=si,a.NotebookTabs=ri,a.NotebookText=gi,a.NotepadText=mi,a.NotepadTextDashed=$i,a.Nut=ui,a.NutOff=Ci,a.Octagon=wi,a.OctagonAlert=t2,a.OctagonMinus=Hi,a.OctagonPause=d2,a.OctagonX=c2,a.Omega=Vi,a.Option=Ai,a.Orbit=Si,a.Origami=Li,a.Outdent=N1,a.Package=zi,a.Package2=fi,a.PackageCheck=Pi,a.PackageMinus=ki,a.PackageOpen=Bi,a.PackagePlus=Fi,a.PackageSearch=Di,a.PackageX=Ri,a.PaintBucket=qi,a.PaintRoller=Ti,a.Paintbrush=Zi,a.Paintbrush2=M2,a.PaintbrushVertical=M2,a.Palette=bi,a.Palmtree=f0,a.PanelBottom=Gi,a.PanelBottomClose=Ui,a.PanelBottomDashed=p2,a.PanelBottomInactive=p2,a.PanelBottomOpen=Oi,a.PanelLeft=l2,a.PanelLeftClose=e2,a.PanelLeftDashed=n2,a.PanelLeftInactive=n2,a.PanelLeftOpen=i2,a.PanelRight=xi,a.PanelRightClose=Ii,a.PanelRightDashed=v2,a.PanelRightInactive=v2,a.PanelRightOpen=Ei,a.PanelTop=Ni,a.PanelTopClose=Wi,a.PanelTopDashed=o2,a.PanelTopInactive=o2,a.PanelTopOpen=Xi,a.PanelsLeftBottom=Ki,a.PanelsLeftRight=A1,a.PanelsRightBottom=Ji,a.PanelsTopBottom=u2,a.PanelsTopLeft=s2,a.Paperclip=Qi,a.Parentheses=ji,a.ParkingCircle=e1,a.ParkingCircleOff=p1,a.ParkingMeter=Yi,a.ParkingSquare=n0,a.ParkingSquareOff=e0,a.PartyPopper=_i,a.Pause=al,a.PauseCircle=n1,a.PauseOctagon=d2,a.PawPrint=hl,a.PcCase=tl,a.Pen=g2,a.PenBox=e,a.PenLine=r2,a.PenOff=dl,a.PenSquare=e,a.PenTool=cl,a.Pencil=nl,a.PencilLine=Ml,a.PencilOff=pl,a.PencilRuler=el,a.Pentagon=il,a.Percent=ll,a.PercentCircle=i1,a.PercentDiamond=L1,a.PercentSquare=i0,a.PersonStanding=vl,a.PhilippinePeso=ol,a.Phone=Cl,a.PhoneCall=sl,a.PhoneForwarded=rl,a.PhoneIncoming=gl,a.PhoneMissed=yl,a.PhoneOff=$l,a.PhoneOutgoing=ml,a.Pi=ul,a.PiSquare=l0,a.Piano=Hl,a.Pickaxe=wl,a.PictureInPicture=Al,a.PictureInPicture2=Vl,a.PieChart=U,a.PiggyBank=Sl,a.Pilcrow=Pl,a.PilcrowLeft=Ll,a.PilcrowRight=fl,a.PilcrowSquare=v0,a.Pill=Bl,a.PillBottle=kl,a.Pin=Dl,a.PinOff=Fl,a.Pipette=Rl,a.Pizza=zl,a.Plane=Zl,a.PlaneLanding=ql,a.PlaneTakeoff=Tl,a.Play=bl,a.PlayCircle=l1,a.PlaySquare=o0,a.Plug=Ol,a.Plug2=Ul,a.PlugZap=y2,a.PlugZap2=y2,a.Plus=Gl,a.PlusCircle=v1,a.PlusSquare=s0,a.Pocket=El,a.PocketKnife=Il,a.Podcast=xl,a.Pointer=Xl,a.PointerOff=Wl,a.Popcorn=Nl,a.Popsicle=Kl,a.PoundSterling=Jl,a.Power=jl,a.PowerCircle=o1,a.PowerOff=Ql,a.PowerSquare=r0,a.Presentation=Yl,a.Printer=av,a.PrinterCheck=_l,a.Projector=hv,a.Proportions=tv,a.Puzzle=dv,a.Pyramid=cv,a.QrCode=Mv,a.Quote=pv,a.Rabbit=ev,a.Radar=nv,a.Radiation=iv,a.Radical=lv,a.Radio=sv,a.RadioReceiver=vv,a.RadioTower=ov,a.Radius=rv,a.RailSymbol=gv,a.Rainbow=yv,a.Rat=$v,a.Ratio=mv,a.Receipt=fv,a.ReceiptCent=Cv,a.ReceiptEuro=uv,a.ReceiptIndianRupee=Hv,a.ReceiptJapaneseYen=wv,a.ReceiptPoundSterling=Vv,a.ReceiptRussianRuble=Av,a.ReceiptSwissFranc=Sv,a.ReceiptText=Lv,a.RectangleEllipsis=$2,a.RectangleHorizontal=Pv,a.RectangleVertical=kv,a.Recycle=Bv,a.Redo=Rv,a.Redo2=Fv,a.RedoDot=Dv,a.RefreshCcw=qv,a.RefreshCcwDot=zv,a.RefreshCw=Zv,a.RefreshCwOff=Tv,a.Refrigerator=bv,a.Regex=Uv,a.RemoveFormatting=Ov,a.Repeat=Ev,a.Repeat1=Gv,a.Repeat2=Iv,a.Replace=Wv,a.ReplaceAll=xv,a.Reply=Nv,a.ReplyAll=Xv,a.Rewind=Kv,a.Ribbon=Jv,a.Rocket=Qv,a.RockingChair=jv,a.RollerCoaster=Yv,a.Rotate3D=m2,a.Rotate3d=m2,a.RotateCcw=ao,a.RotateCcwSquare=_v,a.RotateCw=to,a.RotateCwSquare=ho,a.Route=Mo,a.RouteOff=co,a.Router=po,a.Rows=C2,a.Rows2=C2,a.Rows3=u2,a.Rows4=eo,a.Rss=no,a.Ruler=io,a.RussianRuble=lo,a.Sailboat=vo,a.Salad=oo,a.Sandwich=so,a.Satellite=go,a.SatelliteDish=ro,a.Save=mo,a.SaveAll=yo,a.SaveOff=$o,a.Scale=Co,a.Scale3D=H2,a.Scale3d=H2,a.Scaling=uo,a.Scan=ko,a.ScanBarcode=Ho,a.ScanEye=wo,a.ScanFace=Vo,a.ScanHeart=Ao,a.ScanLine=So,a.ScanQrCode=Lo,a.ScanSearch=fo,a.ScanText=Po,a.ScatterChart=O,a.School=Bo,a.School2=B0,a.Scissors=Do,a.ScissorsLineDashed=Fo,a.ScissorsSquare=g0,a.ScissorsSquareDashedBottom=O2,a.ScreenShare=zo,a.ScreenShareOff=Ro,a.Scroll=To,a.ScrollText=qo,a.Search=Go,a.SearchCheck=Zo,a.SearchCode=bo,a.SearchSlash=Uo,a.SearchX=Oo,a.Section=Io,a.Send=xo,a.SendHorizonal=w2,a.SendHorizontal=w2,a.SendToBack=Eo,a.SeparatorHorizontal=Wo,a.SeparatorVertical=Xo,a.Server=Qo,a.ServerCog=No,a.ServerCrash=Ko,a.ServerOff=Jo,a.Settings=Yo,a.Settings2=jo,a.Shapes=_o,a.Share=hs,a.Share2=as,a.Sheet=ts,a.Shell=ds,a.Shield=ss,a.ShieldAlert=cs,a.ShieldBan=Ms,a.ShieldCheck=ps,a.ShieldClose=V2,a.ShieldEllipsis=es,a.ShieldHalf=ns,a.ShieldMinus=is,a.ShieldOff=ls,a.ShieldPlus=vs,a.ShieldQuestion=os,a.ShieldX=V2,a.Ship=gs,a.ShipWheel=rs,a.Shirt=ys,a.ShoppingBag=$s,a.ShoppingBasket=ms,a.ShoppingCart=Cs,a.Shovel=us,a.ShowerHead=Hs,a.Shrink=ws,a.Shrub=Vs,a.Shuffle=As,a.Sidebar=l2,a.SidebarClose=e2,a.SidebarOpen=i2,a.Sigma=Ss,a.SigmaSquare=y0,a.Signal=Bs,a.SignalHigh=Ls,a.SignalLow=fs,a.SignalMedium=Ps,a.SignalZero=ks,a.Signature=Fs,a.Signpost=Rs,a.SignpostBig=Ds,a.Siren=zs,a.SkipBack=qs,a.SkipForward=Ts,a.Skull=Zs,a.Slack=bs,a.Slash=Us,a.SlashSquare=$0,a.Slice=Os,a.Sliders=A2,a.SlidersHorizontal=Gs,a.SlidersVertical=A2,a.Smartphone=xs,a.SmartphoneCharging=Is,a.SmartphoneNfc=Es,a.Smile=Xs,a.SmilePlus=Ws,a.Snail=Ns,a.Snowflake=Ks,a.Sofa=Js,a.SortAsc=C,a.SortDesc=y,a.Soup=Qs,a.Space=js,a.Spade=Ys,a.Sparkle=_s,a.Sparkles=S2,a.Speaker=ar,a.Speech=hr,a.SpellCheck=dr,a.SpellCheck2=tr,a.Spline=cr,a.Split=Mr,a.SplitSquareHorizontal=m0,a.SplitSquareVertical=C0,a.SprayCan=pr,a.Sprout=er,a.Square=sr,a.SquareActivity=L2,a.SquareArrowDown=k2,a.SquareArrowDownLeft=f2,a.SquareArrowDownRight=P2,a.SquareArrowLeft=B2,a.SquareArrowOutDownLeft=F2,a.SquareArrowOutDownRight=D2,a.SquareArrowOutUpLeft=R2,a.SquareArrowOutUpRight=z2,a.SquareArrowRight=q2,a.SquareArrowUp=b2,a.SquareArrowUpLeft=T2,a.SquareArrowUpRight=Z2,a.SquareAsterisk=U2,a.SquareBottomDashedScissors=O2,a.SquareChartGantt=l,a.SquareCheck=I2,a.SquareCheckBig=G2,a.SquareChevronDown=E2,a.SquareChevronLeft=x2,a.SquareChevronRight=W2,a.SquareChevronUp=X2,a.SquareCode=N2,a.SquareDashed=Q2,a.SquareDashedBottom=ir,a.SquareDashedBottomCode=nr,a.SquareDashedKanban=K2,a.SquareDashedMousePointer=J2,a.SquareDivide=j2,a.SquareDot=Y2,a.SquareEqual=_2,a.SquareFunction=a0,a.SquareGanttChart=l,a.SquareKanban=h0,a.SquareLibrary=t0,a.SquareM=d0,a.SquareMenu=c0,a.SquareMinus=M0,a.SquareMousePointer=p0,a.SquareParking=n0,a.SquareParkingOff=e0,a.SquarePen=e,a.SquarePercent=i0,a.SquarePi=l0,a.SquarePilcrow=v0,a.SquarePlay=o0,a.SquarePlus=s0,a.SquarePower=r0,a.SquareRadical=lr,a.SquareScissors=g0,a.SquareSigma=y0,a.SquareSlash=$0,a.SquareSplitHorizontal=m0,a.SquareSplitVertical=C0,a.SquareSquare=vr,a.SquareStack=or,a.SquareTerminal=u0,a.SquareUser=w0,a.SquareUserRound=H0,a.SquareX=V0,a.Squircle=rr,a.Squirrel=gr,a.Stamp=yr,a.Star=Cr,a.StarHalf=$r,a.StarOff=mr,a.Stars=S2,a.StepBack=ur,a.StepForward=Hr,a.Stethoscope=wr,a.Sticker=Vr,a.StickyNote=Ar,a.StopCircle=r1,a.Store=Sr,a.StretchHorizontal=Lr,a.StretchVertical=fr,a.Strikethrough=Pr,a.Subscript=kr,a.Subtitles=f,a.Sun=zr,a.SunDim=Br,a.SunMedium=Fr,a.SunMoon=Dr,a.SunSnow=Rr,a.Sunrise=qr,a.Sunset=Tr,a.Superscript=Zr,a.SwatchBook=br,a.SwissFranc=Ur,a.SwitchCamera=Or,a.Sword=Gr,a.Swords=Ir,a.Syringe=Er,a.Table=jr,a.Table2=xr,a.TableCellsMerge=Wr,a.TableCellsSplit=Xr,a.TableColumnsSplit=Nr,a.TableOfContents=Kr,a.TableProperties=Jr,a.TableRowsSplit=Qr,a.Tablet=_r,a.TabletSmartphone=Yr,a.Tablets=ag,a.Tag=hg,a.Tags=tg,a.Tally1=dg,a.Tally2=cg,a.Tally3=Mg,a.Tally4=pg,a.Tally5=eg,a.Tangent=ng,a.Target=ig,a.Telescope=lg,a.Tent=og,a.TentTree=vg,a.Terminal=sg,a.TerminalSquare=u0,a.TestTube=rg,a.TestTube2=A0,a.TestTubeDiagonal=A0,a.TestTubes=gg,a.Text=ug,a.TextCursor=$g,a.TextCursorInput=yg,a.TextQuote=mg,a.TextSearch=Cg,a.TextSelect=S0,a.TextSelection=S0,a.Theater=Hg,a.Thermometer=Ag,a.ThermometerSnowflake=wg,a.ThermometerSun=Vg,a.ThumbsDown=Sg,a.ThumbsUp=Lg,a.Ticket=Rg,a.TicketCheck=fg,a.TicketMinus=Pg,a.TicketPercent=kg,a.TicketPlus=Bg,a.TicketSlash=Fg,a.TicketX=Dg,a.Tickets=qg,a.TicketsPlane=zg,a.Timer=bg,a.TimerOff=Tg,a.TimerReset=Zg,a.ToggleLeft=Ug,a.ToggleRight=Og,a.Toilet=Gg,a.Tornado=Ig,a.Torus=Eg,a.Touchpad=Wg,a.TouchpadOff=xg,a.TowerControl=Xg,a.ToyBrick=Ng,a.Tractor=Kg,a.TrafficCone=Jg,a.Train=L0,a.TrainFront=jg,a.TrainFrontTunnel=Qg,a.TrainTrack=Yg,a.TramFront=L0,a.Trash=ay,a.Trash2=_g,a.TreeDeciduous=hy,a.TreePalm=f0,a.TreePine=ty,a.Trees=dy,a.Trello=cy,a.TrendingDown=My,a.TrendingUp=ey,a.TrendingUpDown=py,a.Triangle=iy,a.TriangleAlert=P0,a.TriangleRight=ny,a.Trophy=ly,a.Truck=vy,a.Turtle=oy,a.Tv=ry,a.Tv2=k0,a.TvMinimal=k0,a.TvMinimalPlay=sy,a.Twitch=gy,a.Twitter=yy,a.Type=my,a.TypeOutline=$y,a.Umbrella=uy,a.UmbrellaOff=Cy,a.Underline=Hy,a.Undo=Ay,a.Undo2=wy,a.UndoDot=Vy,a.UnfoldHorizontal=Sy,a.UnfoldVertical=Ly,a.Ungroup=fy,a.University=B0,a.Unlink=ky,a.Unlink2=Py,a.Unlock=_1,a.UnlockKeyhole=Y1,a.Unplug=By,a.Upload=Fy,a.UploadCloud=H1,a.Usb=Dy,a.User=Iy,a.User2=T0,a.UserCheck=Ry,a.UserCheck2=F0,a.UserCircle=y1,a.UserCircle2=g1,a.UserCog=zy,a.UserCog2=D0,a.UserMinus=qy,a.UserMinus2=R0,a.UserPen=Ty,a.UserPlus=Zy,a.UserPlus2=z0,a.UserRound=T0,a.UserRoundCheck=F0,a.UserRoundCog=D0,a.UserRoundMinus=R0,a.UserRoundPen=by,a.UserRoundPlus=z0,a.UserRoundSearch=Uy,a.UserRoundX=q0,a.UserSearch=Oy,a.UserSquare=w0,a.UserSquare2=H0,a.UserX=Gy,a.UserX2=q0,a.Users=Ey,a.Users2=Z0,a.UsersRound=Z0,a.Utensils=U0,a.UtensilsCrossed=b0,a.UtilityPole=xy,a.Variable=Wy,a.Vault=Xy,a.Vegan=Ny,a.VenetianMask=Ky,a.Verified=w,a.Vibrate=Qy,a.VibrateOff=Jy,a.Video=Yy,a.VideoOff=jy,a.Videotape=_y,a.View=a$,a.Voicemail=h$,a.Volleyball=t$,a.Volume=e$,a.Volume1=d$,a.Volume2=c$,a.VolumeOff=M$,a.VolumeX=p$,a.Vote=n$,a.Wallet=l$,a.Wallet2=O0,a.WalletCards=i$,a.WalletMinimal=O0,a.Wallpaper=v$,a.Wand=o$,a.Wand2=G0,a.WandSparkles=G0,a.Warehouse=s$,a.WashingMachine=r$,a.Watch=g$,a.Waves=$$,a.WavesLadder=y$,a.Waypoints=m$,a.Webcam=C$,a.Webhook=H$,a.WebhookOff=u$,a.Weight=w$,a.Wheat=A$,a.WheatOff=V$,a.WholeWord=S$,a.Wifi=B$,a.WifiHigh=L$,a.WifiLow=f$,a.WifiOff=P$,a.WifiZero=k$,a.Wind=D$,a.WindArrowDown=F$,a.Wine=z$,a.WineOff=R$,a.Workflow=q$,a.Worm=T$,a.WrapText=Z$,a.Wrench=b$,a.X=U$,a.XCircle=$1,a.XOctagon=c2,a.XSquare=V0,a.Youtube=O$,a.Zap=I$,a.ZapOff=G$,a.ZoomIn=E$,a.ZoomOut=x$,a.createElement=I0,a.createIcons=am,a.icons=W$});
 //# sourceMappingURL=lucide.min.js.map
 
-</script>
+  </script>
   <script>
 /* Рисование бланков на canvas и упаковка в PDF без внешних библиотек.
    Геометрия повторяет form_pdf.py (единицы pt, ось Y вверх). */
@@ -1551,8 +1580,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     const cw = (PW - 2 * M - 40) / 3;
     f(M, 98, PW - 2 * M, "Адрес объекта", order.address);
     f(M, 128, cw + 60, "Контактное лицо на объекте, телефон", order.contact);
-    f(M + cw + 80, 128, cw - 20, "Дата и время заявки", BLANK ? "" : (order.stamp || new Date().toLocaleDateString("ru-RU")));
-    f(M + 2 * cw + 80, 128, PW - M - (M + 2 * cw + 80), "Замерщик", order.worker);
+    f(M + cw + 80, 128, PW - M - (M + cw + 80), "Дата и время заявки", BLANK ? "" : (order.stamp || new Date().toLocaleDateString("ru-RU")));
     const top = 150, ch = 356, cwid = (PW - 2 * M - 18) / 2;
     dlCard(x, M, top, cwid, ch, 1, "Проём двери", false, item.door, item.mult);
     dlCard(x, M + cwid + 18, top, cwid, ch, 2, "Люк", true, item.hatch, item.mult);
@@ -1612,8 +1640,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     const cw = (PW - 2 * M - 40) / 3;
     f(M, 98, PW - 2 * M, "Адрес объекта", order.address);
     f(M, 128, cw + 60, "Контактное лицо на объекте, телефон", order.contact);
-    f(M + cw + 80, 128, cw - 20, "Дата и время заявки", BLANK ? "" : (order.stamp || new Date().toLocaleDateString("ru-RU")));
-    f(M + 2 * cw + 80, 128, PW - M - (M + 2 * cw + 80), "Замерщик", order.worker);
+    f(M + cw + 80, 128, PW - M - (M + cw + 80), "Дата и время заявки", BLANK ? "" : (order.stamp || new Date().toLocaleDateString("ru-RU")));
     const top = 150, ch = 410, cwid = (PW - 2 * M - 18) / 2;
     items.forEach((it, i) => winCard(x, M + i * (cwid + 18), top, cwid, ch, it.n, it, 1));
     fitT(x, withComment("Все размеры в миллиметрах. Размер окна рассчитывается из оконного проёма. Вид изнутри помещения.", order), M, 585, PW - 2 * M, 7.5, { color: MUT });
@@ -1713,8 +1740,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     const cw = (PW - 2 * M - 40) / 3;
     f(M, 98, PW - 2 * M, "Адрес объекта", order.address);
     f(M, 128, cw + 60, "Контактное лицо на объекте, телефон", order.contact);
-    f(M + cw + 80, 128, cw - 20, "Дата и время заявки", BLANK ? "" : (order.stamp || new Date().toLocaleDateString("ru-RU")));
-    f(M + 2 * cw + 80, 128, PW - M - (M + 2 * cw + 80), "Замерщик", order.worker);
+    f(M + cw + 80, 128, PW - M - (M + cw + 80), "Дата и время заявки", BLANK ? "" : (order.stamp || new Date().toLocaleDateString("ru-RU")));
   }
   function frameTable(x, order, rows, ytop, maxRows) {
     const M = 30, cols = [["Этаж", 56], ["Проём", 76], ["А", 72], ["Н", 72], ["Н", 72], ["В", 72], ["Н", 72], ["В", 72], ["С", 76], ["Кол-во", 60], ["Цвет", 82]];
@@ -1831,13 +1857,14 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   window.PDFGEN = { buildPages, makePdf, setBlank: v => { BLANK = !!v; } };
 })();
 
-</script>
+  </script>
   <script>
 (() => {
   "use strict";
 
   const STORAGE_KEY = "zamer-unified-mockup-v1";
   const THEME_KEY = "zamer-theme-v1";
+  const CLEAN_STATE_KEY = "zamer-clean-start-v1";
   const TYPE_META = {
     frame: { name: "Обрамления", icon: "panel-top", section: "Общие параметры" },
     door: { name: "Двери и люки", icon: "door-open", section: "Двери и люки" },
@@ -1857,8 +1884,8 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   const blankBortik = () => ({ h: "", w: "", l: "", qty: "1" });
   const makeData = (sample = false) => ({
     type: "frame",
-    address: sample ? "г. Казань, ул. Мира, 3" : "",
-    contact: sample ? "Иван, +7 900 123-45-67" : "",
+    address: "",
+    contact: "",
     entrances: 1,
     stops: 9,
     comment: "",
@@ -1906,21 +1933,21 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     }
   ];
 
-  const initialRequests = [
-    { id: "ДШ-1047", owner: "Алексей Петров", date: "Сегодня, 09:42", status: "Синхронизировано", data: { ...makeData(true), address: "г. Казань, ул. Пушкина, 10", stops: 5 } },
-    { id: "ДШ-1042", owner: "Алексей Петров", date: "21 нояб., 16:18", status: "Синхронизировано", data: { ...makeData(false), type: "door", address: "г. Казань, ул. Четаева, 35", stops: 1 } },
-    { id: "ДШ-1038", owner: "Алексей Петров", date: "20 нояб., 11:05", status: "Синхронизировано", data: { ...makeData(false), type: "window", address: "г. Набережные Челны, пр. Набережночелнинский, 24", stops: 2 } },
-    { id: "ДШ-1046", owner: "Мария Волкова", date: "Вчера, 15:26", status: "Синхронизировано", data: { ...makeData(true), address: "г. Казань, ул. Гарифьянова, 12", stops: 10 } }
-  ];
-
   let restored = null;
-  try { restored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (_) { /* demo starts cleanly */ }
+  try {
+    if (localStorage.getItem(CLEAN_STATE_KEY) !== "1") {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(CLEAN_STATE_KEY, "1");
+    } else {
+      restored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    }
+  } catch (_) { /* при недоступном хранилище приложение открывается с чистым замером */ }
   const state = {
-    data: normalizeData(restored?.data || makeData(true)),
-    role: restored?.role === "manager" ? "manager" : "surveyor",
+    data: normalizeData(restored?.data || makeData(false)),
     demoOffline: false,
     queue: Array.isArray(restored?.queue) ? restored.queue : [],
-    requests: Array.isArray(restored?.requests) && restored.requests.length ? restored.requests : initialRequests,
+    requests: Array.isArray(restored?.requests) ? restored.requests : [],
+    customTemplates: Array.isArray(restored?.customTemplates) ? restored.customTemplates.filter(item => item && item.id && item.title && item.data).slice(0, 20) : [],
     draftId: restored?.draftId || "ДШ-1048",
     nextWindowId: 10,
     saveTimer: null,
@@ -1978,9 +2005,9 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     const parent = keys.reduce((item, key) => item[key], object);
     parent[last] = value;
   };
-  const inputValue = (path, attrs = "") => `<span class="input-wrap unit-input" data-unit="мм"><input type="text" inputmode="decimal" data-bind="${path}" value="${esc(getPath(state.data, path))}" ${attrs}></span>`;
-  const textInput = (path, attrs = "") => `<span class="input-wrap"><input type="text" data-bind="${path}" value="${esc(getPath(state.data, path))}" ${attrs}></span>`;
-  const unitValue = (path, unit = "шт.", attrs = "") => `<span class="input-wrap unit-input" data-unit="${unit}"><input type="text" inputmode="numeric" data-bind="${path}" value="${esc(getPath(state.data, path))}" ${attrs}></span>`;
+  const inputValue = (path, attrs = "") => `<span class="input-wrap unit-input" data-unit="мм"><input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" data-bind="${path}" value="${esc(getPath(state.data, path))}" ${attrs}></span>`;
+  const textInput = (path, attrs = "") => `<span class="input-wrap"><input type="text" enterkeyhint="next" autocomplete="off" data-bind="${path}" value="${esc(getPath(state.data, path))}" ${attrs}></span>`;
+  const unitValue = (path, unit = "шт.", attrs = "") => `<span class="input-wrap unit-input" data-unit="${unit}"><input type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" data-bind="${path}" value="${esc(getPath(state.data, path))}" ${attrs}></span>`;
   const switchControl = (path, label) => `<button class="switch" type="button" role="switch" aria-checked="${!!getPath(state.data, path)}" aria-label="${esc(label)}" data-toggle="${path}"></button>`;
 
   function ensureFloors() {
@@ -2295,7 +2322,22 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     $$("[data-type]").forEach(button => button.setAttribute("aria-selected", String(button.dataset.type === state.data.type)));
     $("#stops-label").innerHTML = 'Этажей / остановок <b>*</b>';
     $("#notes-title").parentElement.querySelector(".section-index").textContent = state.data.type === "frame" ? "08" : "05";
+    renderSectionNav();
     icons();
+  }
+
+  function renderSectionNav() {
+    const nav = $("#measure-nav");
+    if (!nav) return;
+    const items = state.data.type === "frame" ? [
+      ["object-title", "map-pin", "Объект"], ["common-params-title", "settings-2", "Параметры"], ["frame-sizes-title", "layers-3", "Этажи"], ["thresholds-title", "blocks", "Оснащение"]
+    ] : state.data.type === "door" ? [
+      ["object-title", "map-pin", "Объект"], ["door-params-title", "door-open", "Двери и люки"], ["notes-title", "message-square-text", "Комментарий"]
+    ] : [
+      ["object-title", "map-pin", "Объект"], ["window-params-title", "panels-top-left", "Окна"], ["notes-title", "message-square-text", "Комментарий"]
+    ];
+    nav.style.setProperty("--nav-count", items.length);
+    nav.innerHTML = items.map(([target, icon, label], index) => `<button type="button" data-jump="${target}" ${index === 0 ? 'class="active" aria-current="location"' : ""}><i data-lucide="${icon}"></i><span>${label}</span></button>`).join("");
   }
 
   function requiredPaths() {
@@ -2395,10 +2437,12 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     const result = completion();
     const ready = result.done === result.total && (state.data.type !== "door" || state.data.door.needDoor || state.data.door.needHatch);
     const remaining = result.total - result.done;
-    const queueOnline = !state.demoOffline && state.queue.length > 0;
+    $("#heading-percent").textContent = `${result.percent}%`;
+    $("#heading-progress-value").style.width = `${result.percent}%`;
+    $("#heading-progress").setAttribute("aria-valuenow", result.percent);
     $("#summary-card").innerHTML = `<div class="summary-head"><div class="ticket-kicker"><span>Статус замера</span><span>${esc(state.draftId)}</span></div><div class="summary-title-row"><h2>Готовность заявки</h2><span class="summary-percent">${result.percent}%</span></div><div class="progress-track" role="progressbar" aria-valuenow="${result.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Заполнение обязательных полей"><div class="progress-value" style="width:${result.percent}%"></div></div><p>${ready ? "Все обязательные поля заполнены" : `Осталось заполнить: ${remaining} ${remaining === 1 ? "поле" : remaining < 5 ? "поля" : "полей"}`}</p></div>
       <dl class="summary-content">${summaryRows().map(([label, value, empty]) => `<div class="summary-row"><dt>${label}</dt><dd class="${empty ? "empty" : ""}">${esc(value)}</dd></div>`).join("")}</dl>
-      <div class="summary-footer"><button class="button button-primary button-full" type="button" data-action="submit">${ready ? "Отправить замер" : "Проверить и отправить"}<i data-lucide="send"></i></button><button class="button button-secondary button-full pdf-button" type="button" data-action="pdf" ${state.pdfBusy ? "disabled aria-busy=\"true\"" : "aria-busy=\"false\""}><i data-lucide="file-down"></i><span data-pdf-label>${state.pdfBusy ? "Формируем PDF…" : "Скачать PDF-бланк"}</span></button><button class="button button-secondary button-full" type="button" data-action="${queueOnline ? "sync" : "save"}"><i data-lucide="${queueOnline ? "refresh-cw" : "save"}"></i>${queueOnline ? `Синхронизировать (${state.queue.length})` : "Сохранить черновик"}</button><p class="summary-status ${ready ? "ready" : ""}"><i data-lucide="${state.demoOffline ? "cloud-off" : ready ? "circle-check" : "cloud"}"></i>${state.demoOffline ? "PDF можно скачать и отправить позже" : state.queue.length ? `Ожидают синхронизации: ${state.queue.length}` : ready ? "Можно отправить PDF в мессенджер" : "Черновик сохраняется автоматически"}</p></div>`;
+      <div class="summary-footer"><button class="button button-primary button-full" type="button" data-action="submit">${ready ? "Отправить замер" : "Проверить и отправить"}<i data-lucide="send"></i></button><button class="button button-secondary button-full pdf-button" type="button" data-action="pdf" ${state.pdfBusy ? "disabled aria-busy=\"true\"" : "aria-busy=\"false\""}><i data-lucide="file-down"></i><span data-pdf-label>${state.pdfBusy ? "Формируем PDF…" : "Скачать PDF-бланк"}</span></button><button class="button button-secondary button-full" type="button" data-action="save"><i data-lucide="save"></i>Сохранить черновик</button><p class="summary-status ${ready ? "ready" : ""}"><i data-lucide="${state.demoOffline ? "cloud-off" : ready ? "circle-check" : "cloud"}"></i>${state.demoOffline ? "PDF можно скачать и отправить позже" : state.queue.length ? `Локально сохранено заявок: ${state.queue.length}` : ready ? "Можно отправить PDF в мессенджер" : "Черновик сохраняется автоматически"}</p></div>`;
     icons();
   }
 
@@ -2410,21 +2454,16 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   }
 
   function visibleRequests() {
-    const own = state.role === "surveyor" ? "Алексей Петров" : null;
-    const queued = state.queue.map(item => ({ ...item, status: "Ожидает синхронизации" }));
-    return [...queued, ...state.requests].filter(request => !own || request.owner === own);
+    const queued = state.queue.map(item => ({ ...item, status: "На устройстве" }));
+    return [...queued, ...state.requests];
   }
 
   function updateHeader() {
-    const manager = state.role === "manager";
-    $("#profile-name").textContent = manager ? "Ирина Соколова" : "Алексей Петров";
-    $("#profile-role").textContent = manager ? "Руководитель" : "Замерщик";
-    $("#avatar").textContent = manager ? "ИС" : "АП";
-    $("#requests-nav-label").textContent = manager ? "Заявки команды" : "Мои заявки";
-    $("#access-description").textContent = manager ? "Вам доступны заявки всех замерщиков, их статусы и история синхронизации." : "Вы видите свои заявки. Руководителю доступны замеры всей команды.";
     const count = visibleRequests().length;
     $("#requests-count").textContent = count;
+    $("#requests-count").hidden = !count;
     $(".shortcut-count").textContent = count;
+    $(".shortcut-count").hidden = !count;
     $("#draft-number").textContent = `Черновик ${state.draftId}`;
   }
 
@@ -2436,7 +2475,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     $(".connection-icon").outerHTML = `<i data-lucide="${offline ? "cloud-off" : "wifi"}" class="connection-icon"></i>`;
     $("#offline-banner").hidden = !offline;
     $("#queue-label").hidden = !state.queue.length;
-    $("#queue-label").textContent = state.queue.length ? `В очереди: ${state.queue.length}` : "";
+    $("#queue-label").textContent = state.queue.length ? `На устройстве: ${state.queue.length}` : "";
     const save = $("#save-state");
     save.classList.toggle("offline", offline);
     if (offline) save.innerHTML = '<i data-lucide="hard-drive"></i>На устройстве';
@@ -2447,7 +2486,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 
   function persist() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ data: state.data, role: state.role, queue: state.queue, requests: state.requests, draftId: state.draftId }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ data: state.data, queue: state.queue, requests: state.requests, customTemplates: state.customTemplates, draftId: state.draftId }));
       return true;
     } catch (_) { return false; }
   }
@@ -2539,8 +2578,43 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     showToast(`Цвет выбран: ${value}`, "check");
   }
 
+  function applyTemplate(template) {
+    if (!template) return;
+    const data = clone(template.data);
+    data.address = state.data.address;
+    data.contact = state.data.contact;
+    data.comment = state.data.comment;
+    applyData(data, `Шаблон «${template.title}» применён`);
+  }
+
   function showTemplates() {
-    openDialog("templates", "Быстрый старт", "Шаблоны типовых объектов", `<p class="dialog-description">Шаблон подставит вид замера, количество этажей и типовые размеры. Адрес и любые значения можно изменить.</p><div class="option-list">${templates.map(template => `<button class="option-card" type="button" data-template="${template.id}"><span class="option-card-icon"><i data-lucide="${TYPE_META[template.type].icon}"></i></span><span class="option-card-copy"><strong>${template.title}</strong><small>${template.description}</small></span><span class="option-card-meta"><b>${template.meta}</b>заполнены</span><i data-lucide="chevron-right"></i></button>`).join("")}</div>`);
+    const custom = state.customTemplates.map(template => `<div class="custom-template-row"><button class="option-card" type="button" data-custom-template="${esc(template.id)}"><span class="option-card-icon"><i data-lucide="${TYPE_META[template.data.type]?.icon || "layout-template"}"></i></span><span class="option-card-copy"><strong>${esc(template.title)}</strong><small>${TYPE_META[template.data.type]?.name || "Замер"} · ${template.data.stops || 1} эт.</small></span><i data-lucide="chevron-right"></i></button><button class="icon-button template-delete" type="button" data-delete-template="${esc(template.id)}" aria-label="Удалить шаблон ${esc(template.title)}" title="Удалить шаблон"><i data-lucide="trash-2"></i></button></div>`).join("");
+    openDialog("templates", "Быстрый старт", "Шаблоны типовых объектов", `<p class="dialog-description">Подставятся вид замера, размеры и комплектация. Адрес, контакт и комментарий текущего черновика сохранятся.</p><button class="button button-secondary button-full template-save-button" type="button" data-action="save-template"><i data-lucide="bookmark-plus"></i>Сохранить текущий замер как шаблон</button><div class="dialog-section-label">Стандартные</div><div class="option-list">${templates.map(template => `<button class="option-card" type="button" data-template="${template.id}"><span class="option-card-icon"><i data-lucide="${TYPE_META[template.type].icon}"></i></span><span class="option-card-copy"><strong>${template.title}</strong><small>${template.description}</small></span><span class="option-card-meta"><b>${template.meta}</b>заполнены</span><i data-lucide="chevron-right"></i></button>`).join("")}</div>${custom ? `<div class="dialog-section-label">Мои шаблоны · ${state.customTemplates.length}</div><div class="option-list custom-template-list">${custom}</div>` : '<p class="template-empty-hint">Сохраните удачно заполненный замер, чтобы использовать его на похожих объектах.</p>'}`);
+  }
+
+  function showSaveTemplate() {
+    openDialog("save-template", "Мои шаблоны", "Сохранить текущий замер", `<p class="dialog-description">В шаблон попадут размеры и комплектация. Адрес, контакт и комментарий сохраняться не будут.</p><label class="field" for="template-name"><span class="field-label">Название шаблона <b>*</b></span><span class="input-wrap"><input id="template-name" type="text" maxlength="60" enterkeyhint="done" autocomplete="off" placeholder="Например: 9 этажей, с порогами"></span><span class="field-hint">До 20 своих шаблонов на этом устройстве.</span></label><div class="confirm-actions"><button class="button button-secondary" type="button" data-action="templates">Отмена</button><button class="button button-primary" type="button" data-action="confirm-save-template"><i data-lucide="check"></i>Сохранить</button></div>`);
+    requestAnimationFrame(() => $("#template-name")?.focus());
+  }
+
+  function saveCurrentTemplate() {
+    const input = $("#template-name");
+    const title = input?.value.trim() || "";
+    if (title.length < 2) {
+      input?.classList.add("input-error");
+      input?.focus();
+      showToast("Введите название шаблона", "info");
+      return;
+    }
+    const data = clone(state.data);
+    data.address = "";
+    data.contact = "";
+    data.comment = "";
+    state.customTemplates.unshift({ id: `custom-${Date.now()}`, title, data });
+    state.customTemplates = state.customTemplates.slice(0, 20);
+    persist();
+    showTemplates();
+    showToast(`Шаблон «${title}» сохранён`, "bookmark-check");
   }
 
   function requestDescription(request) {
@@ -2553,21 +2627,20 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   }
 
   function showCopy() {
-    const list = state.requests.filter(request => request.owner === "Алексей Петров").slice(0, 4);
-    openDialog("copy", "Повторное использование", "Скопировать прошлую заявку", `<p class="dialog-description">Создастся новый черновик. Скопируются адрес, параметры и все размеры, а старый замер не изменится.</p><div class="option-list">${list.map(request => `<button class="option-card" type="button" data-copy-request="${request.id}"><span class="option-card-icon"><i data-lucide="copy"></i></span><span class="option-card-copy"><strong>${esc(request.data.address)}</strong><small>${requestDescription(request)} · ${request.date}</small></span><i data-lucide="chevron-right"></i></button>`).join("")}</div>`);
+    const list = visibleRequests().slice(0, 4);
+    openDialog("copy", "Повторное использование", "Скопировать прошлую заявку", `<p class="dialog-description">Создастся новый черновик. Скопируются адрес, параметры и все размеры, а старый замер не изменится.</p><div class="option-list">${list.length ? list.map(request => `<button class="option-card" type="button" data-copy-request="${request.id}"><span class="option-card-icon"><i data-lucide="copy"></i></span><span class="option-card-copy"><strong>${esc(request.data.address)}</strong><small>${requestDescription(request)} · ${request.date}</small></span><i data-lucide="chevron-right"></i></button>`).join("") : '<div class="empty-state"><i data-lucide="copy"></i><h3>Нет сохранённых заявок</h3><p>Здесь появятся замеры после подготовки PDF к отправке.</p></div>'}</div>`);
   }
 
   function showRequests() {
     const list = visibleRequests();
-    const canSync = !state.demoOffline && state.queue.length > 0;
-    openDialog("requests", state.role === "manager" ? "Общая база" : "Личный список", state.role === "manager" ? "Заявки команды" : "Мои заявки", `${canSync ? `<button class="button button-primary button-full" type="button" data-action="sync"><i data-lucide="refresh-cw"></i>Синхронизировать очередь (${state.queue.length})</button><div class="dialog-section-label">Последние заявки</div>` : `<p class="dialog-description">${state.role === "manager" ? "Показаны заявки всех сотрудников. Нажмите на строку, чтобы посмотреть детали." : "Здесь только ваши заявки. Нажмите на строку, чтобы посмотреть детали или повторить замер."}</p>`}<div class="option-list">${list.length ? list.map(request => `<button class="option-card" type="button" data-request="${request.id}"><span class="option-card-icon"><i data-lucide="${request.status === "Ожидает синхронизации" ? "cloud-off" : TYPE_META[request.data.type].icon}"></i></span><span class="option-card-copy"><strong>${esc(request.data.address)}</strong><small>${request.id} · ${requestDescription(request)}${state.role === "manager" ? ` · ${request.owner}` : ""}</small></span><span class="option-card-meta"><b>${request.status === "Ожидает синхронизации" ? "В очереди" : "В базе"}</b>${request.date}</span><i data-lucide="chevron-right"></i></button>`).join("") : '<div class="empty-state"><i data-lucide="clipboard-list"></i><h3>Заявок пока нет</h3><p>Новый отправленный замер появится здесь.</p></div>'}</div>`);
+    openDialog("requests", "Локальный список", "Заявки", `<p class="dialog-description">Заявки на этом устройстве. Нажмите на строку, чтобы посмотреть детали или повторить замер.</p><div class="option-list">${list.length ? list.map(request => `<button class="option-card" type="button" data-request="${request.id}"><span class="option-card-icon"><i data-lucide="${TYPE_META[request.data.type].icon}"></i></span><span class="option-card-copy"><strong>${esc(request.data.address)}</strong><small>${request.id} · ${requestDescription(request)}</small></span><span class="option-card-meta"><b>На устройстве</b>${request.date}</span><i data-lucide="chevron-right"></i></button>`).join("") : '<div class="empty-state"><i data-lucide="clipboard-list"></i><h3>Заявок пока нет</h3><p>На этом устройстве нет сохранённых заявок.</p></div>'}</div>`);
   }
 
   function showRequest(id) {
     const request = visibleRequests().find(item => item.id === id);
     if (!request) return;
     const rows = summaryRowsFor(request.data);
-    openDialog("request", request.id, request.data.address, `<p class="dialog-description">${requestDescription(request)} · ${request.owner}<br>${request.date} · ${request.status}</p><dl class="summary-content" style="padding:0">${rows.map(([label, value, empty]) => `<div class="summary-row"><dt>${label}</dt><dd class="${empty ? "empty" : ""}">${esc(value)}</dd></div>`).join("")}</dl><div class="confirm-actions"><button class="button button-secondary" type="button" data-action="requests">Назад</button><button class="button button-primary" type="button" data-copy-request="${request.id}"><i data-lucide="copy"></i>Повторить замер</button></div>`);
+    openDialog("request", request.id, request.data.address, `<p class="dialog-description">${requestDescription(request)}<br>${request.date} · ${request.status}</p><dl class="summary-content" style="padding:0">${rows.map(([label, value, empty]) => `<div class="summary-row"><dt>${label}</dt><dd class="${empty ? "empty" : ""}">${esc(value)}</dd></div>`).join("")}</dl><div class="confirm-actions"><button class="button button-secondary" type="button" data-action="requests">Назад</button><button class="button button-primary" type="button" data-copy-request="${request.id}"><i data-lucide="copy"></i>Повторить замер</button></div>`);
   }
 
   function summaryRowsFor(data) {
@@ -2664,8 +2737,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       stamp: new Date().toLocaleString("ru-RU", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }),
       address: String(data.address || "").trim(),
       contact: String(data.contact || "").trim(),
-      comment: String(data.comment || "").trim(),
-      worker: state.role === "manager" ? "Ирина Соколова" : "Алексей Петров"
+      comment: String(data.comment || "").trim()
     };
 
     if (data.type === "door") {
@@ -2827,6 +2899,21 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     openDialog("share", "PDF готов", "Отправить замер", `<div class="share-document"><span class="share-document-icon"><i data-lucide="file-check-2"></i></span><div><strong>${esc(state.outgoingPdf.name)}</strong><small>${state.outgoingPdf.pages} ${state.outgoingPdf.pages === 1 ? "страница" : state.outgoingPdf.pages < 5 ? "страницы" : "страниц"} · PDF</small></div></div><p class="dialog-description share-description">${canShare ? "Нажмите «Поделиться PDF» и выберите Telegram, WhatsApp или другой мессенджер на телефоне." : "Скачайте PDF и прикрепите его к сообщению в мессенджере. Файл уже сформирован."}</p><div class="share-actions">${canShare ? '<button class="button button-primary button-full" type="button" data-action="share-pdf"><i data-lucide="share-2"></i>Поделиться PDF</button>' : ""}<button class="button button-secondary button-full" type="button" data-action="download-outgoing"><i data-lucide="download"></i>Скачать PDF</button></div><div class="messenger-title">Или скачать и открыть мессенджер</div><div class="messenger-grid"><button class="messenger-button telegram" type="button" data-messenger="telegram"><i data-lucide="send"></i><span><strong>Telegram</strong><small>PDF нужно прикрепить</small></span></button><button class="messenger-button whatsapp" type="button" data-messenger="whatsapp"><i data-lucide="message-circle"></i><span><strong>WhatsApp</strong><small>PDF нужно прикрепить</small></span></button></div><p class="share-note">Мессенджеры не разрешают автоматически прикреплять файл через ссылку. При ручном переходе PDF скачивается, затем выберите его во вложениях.</p>`);
   }
 
+  function archiveCurrentMeasurement() {
+    const request = {
+      id: state.draftId,
+      status: "PDF подготовлен",
+      date: new Date().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+      data: clone(state.data)
+    };
+    const index = state.requests.findIndex(item => item.id === request.id);
+    if (index >= 0) state.requests[index] = request; else state.requests.unshift(request);
+    state.queue = state.queue.filter(item => item.id !== request.id);
+    state.requests = state.requests.slice(0, 50);
+    persist();
+    updateHeader();
+  }
+
   async function submitMeasurement() {
     if (state.pdfBusy || !validateBeforeSubmit()) return;
     state.pdfBusy = true;
@@ -2835,6 +2922,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     try {
       state.outgoingPdf = await createPdfFile();
+      archiveCurrentMeasurement();
       showShareDialog();
     } catch (_) {
       showToast("Не удалось подготовить PDF. Проверьте данные и попробуйте снова", "info");
@@ -2868,29 +2956,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     const url = kind === "telegram" ? `https://t.me/share/url?url=${encodeURIComponent("https://viktor-petrovich.github.io/zamer/")}&text=${text}` : `https://wa.me/?text=${text}`;
     window.open(url, "_blank", "noopener,noreferrer");
     showToast("PDF скачан. Прикрепите его к сообщению", "download");
-  }
-
-  function syncQueue() {
-    if (state.demoOffline || !navigator.onLine) {
-      showToast("Нет связи. Очередь останется на устройстве", "cloud-off");
-      return;
-    }
-    if (!state.queue.length) {
-      showToast("Все заявки уже синхронизированы");
-      return;
-    }
-    const count = state.queue.length;
-    const synced = state.queue.map(item => ({ ...item, status: "Синхронизировано", date: "Только что" }));
-    synced.forEach(request => {
-      const index = state.requests.findIndex(item => item.id === request.id);
-      if (index >= 0) state.requests[index] = request; else state.requests.unshift(request);
-    });
-    state.queue = [];
-    persist();
-    updateHeader();
-    updateConnectivity();
-    if (state.dialogView === "requests") showRequests();
-    showToast(`Синхронизировано заявок: ${count}`, "refresh-cw");
   }
 
   function updateCalculations() {
@@ -2982,15 +3047,40 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       return;
     }
 
+    const jumpButton = target.closest("[data-jump]");
+    if (jumpButton) {
+      const heading = document.getElementById(jumpButton.dataset.jump);
+      const section = heading?.closest(".form-section");
+      if (!section) return;
+      $$("[data-jump]").forEach(button => {
+        const active = button === jumpButton;
+        button.classList.toggle("active", active);
+        if (active) button.setAttribute("aria-current", "location"); else button.removeAttribute("aria-current");
+      });
+      section.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      return;
+    }
+
     const templateButton = target.closest("[data-template]");
     if (templateButton) {
-      const template = templates.find(item => item.id === templateButton.dataset.template);
-      if (!template) return;
-      const data = clone(template.data);
-      data.address = state.data.address;
-      data.contact = state.data.contact;
-      data.comment = state.data.comment;
-      applyData(data, `Шаблон «${template.title}» применён`);
+      applyTemplate(templates.find(item => item.id === templateButton.dataset.template));
+      return;
+    }
+
+    const customTemplateButton = target.closest("[data-custom-template]");
+    if (customTemplateButton) {
+      applyTemplate(state.customTemplates.find(item => item.id === customTemplateButton.dataset.customTemplate));
+      return;
+    }
+
+    const deleteTemplateButton = target.closest("[data-delete-template]");
+    if (deleteTemplateButton) {
+      const id = deleteTemplateButton.dataset.deleteTemplate;
+      const template = state.customTemplates.find(item => item.id === id);
+      state.customTemplates = state.customTemplates.filter(item => item.id !== id);
+      persist();
+      showTemplates();
+      showToast(template ? `Шаблон «${template.title}» удалён` : "Шаблон удалён", "trash-2");
       return;
     }
 
@@ -3003,16 +3093,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 
     const requestButton = target.closest("[data-request]");
     if (requestButton) { showRequest(requestButton.dataset.request); return; }
-
-    const roleButton = target.closest("[data-role]");
-    if (roleButton) {
-      state.role = roleButton.dataset.role;
-      persist();
-      updateHeader();
-      closeDialog();
-      showToast(state.role === "manager" ? "Режим руководителя: доступны все заявки команды" : "Режим замерщика: видны только ваши заявки", "users");
-      return;
-    }
 
     const extraAdd = target.closest("[data-extra-add]");
     if (extraAdd) {
@@ -3080,13 +3160,14 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     else if (action === "apply-display-floors") applyDisplayFloors();
     else if (["frame-guide", "door-guide", "hatch-guide", "window-guide"].includes(action)) showDrawingGuide(action.replace("-guide", ""), Number(actionButton.dataset.index) || 0);
     else if (action === "copy") showCopy();
+    else if (action === "save-template") showSaveTemplate();
+    else if (action === "confirm-save-template") saveCurrentTemplate();
     else if (action === "requests") showRequests();
     else if (action === "new" || action === "reset") showResetConfirm();
     else if (action === "confirm-reset") applyData(makeData(false), "Новый пустой черновик создан");
     else if (action === "save") { clearTimeout(state.saveTimer); persist(); updateConnectivity(); showToast(state.demoOffline ? "Черновик сохранён на устройстве" : "Черновик сохранён", "save"); }
     else if (action === "submit") submitMeasurement();
     else if (action === "pdf") downloadPdf();
-    else if (action === "sync") syncQueue();
     else if (action === "add-window") {
       state.data.window.items.push({ id: ++state.nextWindowId, kind: "Поворотное", h: "", w: "", qty: "1", hinge: "Петли справа", ebb: false, ebbL: "", ebbW: "" });
       renderTypeFields();
@@ -3159,18 +3240,27 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
     }
   });
 
+  $("#measure-form").addEventListener("keydown", event => {
+    if (event.key !== "Enter" || !event.target.matches('input:not([type="checkbox"])')) return;
+    const fields = $$('#measure-form input:not([type="checkbox"]), #measure-form select, #measure-form textarea').filter(field => !field.disabled && field.getClientRects().length);
+    const index = fields.indexOf(event.target);
+    if (index < 0 || index >= fields.length - 1) return;
+    event.preventDefault();
+    fields[index + 1].focus();
+  });
+  $("#dialog-body").addEventListener("keydown", event => {
+    if (event.key === "Enter" && event.target.id === "template-name") {
+      event.preventDefault();
+      saveCurrentTemplate();
+    }
+  });
   $("#measure-form").addEventListener("submit", event => event.preventDefault());
   $("#connection-button").addEventListener("click", () => {
     state.demoOffline = !state.demoOffline;
     updateConnectivity();
-    showToast(state.demoOffline ? "Офлайн-сценарий включён: данные останутся на устройстве" : state.queue.length ? `Связь восстановлена. В очереди: ${state.queue.length}` : "Связь восстановлена", state.demoOffline ? "cloud-off" : "wifi");
+    showToast(state.demoOffline ? "Офлайн-сценарий включён: данные останутся на устройстве" : state.queue.length ? "Связь восстановлена. Локальные данные сохранены" : "Связь восстановлена", state.demoOffline ? "cloud-off" : "wifi");
   });
 
-  function showRoleDialog() {
-    openDialog("role", "Права доступа", "Роль пользователя", `<p class="dialog-description">Переключите роль, чтобы посмотреть, как меняется список заявок и доступ к общей базе.</p><div class="role-options"><button class="role-option ${state.role === "surveyor" ? "selected" : ""}" type="button" data-role="surveyor"><span class="role-radio"></span><span><strong>Замерщик</strong><small>Видит и повторяет только свои заявки. Может работать офлайн.</small></span><span class="avatar">АП</span></button><button class="role-option ${state.role === "manager" ? "selected" : ""}" type="button" data-role="manager"><span class="role-radio"></span><span><strong>Руководитель</strong><small>Видит заявки всей команды, исполнителей и статусы синхронизации.</small></span><span class="avatar">ИС</span></button></div>`);
-  }
-  $("#profile-button").addEventListener("click", showRoleDialog);
-  $("#sidebar-role-button").addEventListener("click", showRoleDialog);
   $("#theme-button").addEventListener("click", toggleTheme);
   $("#toast-close").addEventListener("click", () => $("#toast").classList.remove("visible"));
   $("#app-dialog").addEventListener("click", event => { if (event.target === event.currentTarget) closeDialog(); });
@@ -3186,6 +3276,6 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   }
 })();
 
-</script>
+  </script>
 </body>
 </html>
